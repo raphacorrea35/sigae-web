@@ -1,0 +1,38 @@
+test_lista_por_chegada_e_cronologica (__main__.T1_OrdemDeChamada.test_lista_por_chegada_e_cronologica) ... ok
+test_risco_prevalece_e_empates_por_horario_e_id (__main__.T1_OrdemDeChamada.test_risco_prevalece_e_empates_por_horario_e_id) ... ok
+test_menor_numero_de_consultas_vence_mesmo_que_tenha_recebido_recentemente (__main__.T2_DesempateDeMedicos.test_menor_numero_de_consultas_vence_mesmo_que_tenha_recebido_recentemente) ... ok
+test_todos_os_desempates (__main__.T2_DesempateDeMedicos.test_todos_os_desempates) ... ok
+test_carga_distribuida_conforme_regra (__main__.T3_ChamadasSimultaneasECarga.test_carga_distribuida_conforme_regra) ... ok
+test_contador_so_incrementa_na_conclusao (__main__.T3_ChamadasSimultaneasECarga.test_contador_so_incrementa_na_conclusao) ... ok
+test_medico_indisponivel_nunca_recebe (__main__.T3_ChamadasSimultaneasECarga.test_medico_indisponivel_nunca_recebe) ... ok
+test_cancelar_paciente_em_atendimento_libera_medico (__main__.T4_BuscaCancelamentoReclassificacao.test_cancelar_paciente_em_atendimento_libera_medico) ... ok
+test_desfazer_devolve_paciente_com_mesma_prioridade (__main__.T4_BuscaCancelamentoReclassificacao.test_desfazer_devolve_paciente_com_mesma_prioridade) ... ok
+test_reclassificacao_muda_posicao (__main__.T4_BuscaCancelamentoReclassificacao.test_reclassificacao_muda_posicao) ... ok
+test_regras_de_validacao (__main__.T4_BuscaCancelamentoReclassificacao.test_regras_de_validacao) ... ok
+test_varias_atualizacoes_sem_duplicacao (__main__.T4_BuscaCancelamentoReclassificacao.test_varias_atualizacoes_sem_duplicacao) ... ok
+test_exportar_importar_reconstroi_estruturas (__main__.T5_Persistencia.test_exportar_importar_reconstroi_estruturas) ... ok
+test_dados_de_exemplo_e_zerar (__main__.TestAPI.test_dados_de_exemplo_e_zerar) ... ok
+test_erros_viram_mensagem_sem_criar_registro (__main__.TestAPI.test_erros_viram_mensagem_sem_criar_registro) ... ok
+test_fluxo_completo_pela_api (__main__.TestAPI.test_fluxo_completo_pela_api) ... ok
+test_chave_repetida_e_inexistente (__main__.TestAVL.test_chave_repetida_e_inexistente) ... ok
+test_exemplo_do_slide_30_20_10 (__main__.TestAVL.test_exemplo_do_slide_30_20_10) ... ok
+test_insercao_ordenada_continua_baixa (__main__.TestAVL.test_insercao_ordenada_continua_baixa) ... ok
+test_insercoes_e_remocoes_aleatorias (__main__.TestAVL.test_insercoes_e_remocoes_aleatorias) ... ok
+test_colisoes_na_tabela_hash (__main__.TestCasosAdversos.test_colisoes_na_tabela_hash)
+50 chaves múltiplas de m: todas no MESMO balde (pior caso O(n)), mas a busca continua correta. ... ok
+test_muitas_reclassificacoes (__main__.TestCasosAdversos.test_muitas_reclassificacoes)
+2000 reclassificações seguidas: nenhum paciente duplicado e a AVL continua balanceada. ... ok
+test_pacientes_chegando_em_ordem (__main__.TestCasosAdversos.test_pacientes_chegando_em_ordem)
+1000 chegadas em ordem: BST vira lista (altura 1000); AVL fica com 10 e Rubro-Negra com 17. ... ok
+test_chave_repetida_e_inexistente (__main__.TestRubroNegra.test_chave_repetida_e_inexistente) ... ok
+test_exemplo_10_20_30 (__main__.TestRubroNegra.test_exemplo_10_20_30) ... ok
+test_insercao_fora_de_ordem_e_percurso (__main__.TestRubroNegra.test_insercao_fora_de_ordem_e_percurso) ... ok
+test_insercoes_e_remocoes_aleatorias (__main__.TestRubroNegra.test_insercoes_e_remocoes_aleatorias) ... ok
+test_ids_sequenciais_nao_colidem_e_tabela_cresce (__main__.TestTabelaHash.test_ids_sequenciais_nao_colidem_e_tabela_cresce) ... ok
+test_inserir_buscar_remover (__main__.TestTabelaHash.test_inserir_buscar_remover) ... ok
+test_mesmo_id_nao_duplica (__main__.TestTabelaHash.test_mesmo_id_nao_duplica) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.084s
+
+OK
