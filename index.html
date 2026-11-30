@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIGAE WEB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="carregando">
+  <div>
+    <div class="roda"></div>
+    <strong id="carregando-texto">Carregando o Python no navegador…</strong>
+    <small>Na primeira visita leva alguns segundos.</small>
+  </div>
+</div>
+<div class="layout">
+
+  <!-- Menu lateral -->
+  <aside class="lateral">
+    <div class="marca">
+      <span class="marca-icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+      </span>
+      <div>
+        <strong>SIGAE</strong>
+        <small>Gestão de emergência</small>
+      </div>
+    </div>
+
+    <nav id="menu">
+      <p class="menu-grupo">Operação</p>
+      <button data-secao="painel" class="ativo"><i data-icone="painel"></i>Visão geral</button>
+      <button data-secao="triagem"><i data-icone="triagem"></i>Recepção e triagem</button>
+      <button data-secao="fila"><i data-icone="fila"></i>Fila de prioridade <span class="contador" id="menu-fila">0</span></button>
+      <button data-secao="consultorios"><i data-icone="consultorio"></i>Consultórios <span class="contador" id="menu-ativos">0</span></button>
+      <p class="menu-grupo">Cadastros</p>
+      <button data-secao="medicos"><i data-icone="medico"></i>Corpo clínico</button>
+    </nav>
+
+    <div class="lateral-rodape">
+      <span class="status-ponto" id="status-conexao"></span>
+      <span id="status-texto">Conectando…</span>
+      <small>Simulação acadêmica · dados fictícios</small>
+    </div>
+  </aside>
+
+  <!-- Conteúdo -->
+  <div class="conteudo">
+    <header class="barra">
+      <div>
+        <h1 id="titulo-secao">Visão geral</h1>
+        <p id="subtitulo-secao">Acompanhe o plantão em tempo real.</p>
+      </div>
+      <div class="barra-direita">
+        <div class="relogio"><i data-icone="relogio"></i><span id="relogio">--:--</span></div>
+        <button class="btn btn-menta" data-acao="chamar"><i data-icone="chamar"></i>Chamar próximo</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Visão geral -->
+      <section id="secao-painel" class="secao ativa">
+        <div class="estatisticas" id="estatisticas"></div>
+
+        <div class="grade grade-painel">
+          <article class="cartao">
+            <header class="cartao-topo"><h2>Próximo atendimento</h2><span class="selo">menor chave da AVL</span></header>
+            <div id="proximo-par"></div>
+          </article>
+
+          <article class="cartao">
+            <header class="cartao-topo"><h2>Equipe médica agora</h2></header>
+            <div id="equipe-resumo"></div>
+          </article>
+        </div>
+
+        <article class="cartao">
+          <header class="cartao-topo">
+            <h2>Atividade recente</h2>
+            <div class="grupo-botoes">
+              <button class="btn btn-contorno" data-acao="exemplo"><i data-icone="exemplo"></i>Dados de exemplo</button>
+              <button class="btn btn-alerta-contorno" data-acao="zerar"><i data-icone="lixeira"></i>Zerar</button>
+            </div>
+          </header>
+          <ol id="linha-tempo" class="linha-tempo"></ol>
+        </article>
+      </section>
+
+      <!-- Triagem -->
+      <section id="secao-triagem" class="secao">
+        <div class="grade grade-triagem">
+          <form id="form-paciente" class="cartao" autocomplete="off">
+            <header class="cartao-topo"><h2>Novo paciente</h2><span class="selo">ID gerado automaticamente</span></header>
+            <label class="campo">Nome completo (fictício)
+              <input name="nome" required maxlength="100" placeholder="Ex.: Maria da Silva">
+            </label>
+            <fieldset class="campo">
+              <legend>Classificação de risco</legend>
+              <div class="seletor-risco" data-nome="risco"></div>
+            </fieldset>
+            <label class="campo">Horário de chegada
+              <input name="horario_chegada" type="datetime-local" step="1">
+              <small>Deixe em branco para usar o horário atual. Preencha para registrar uma chegada anterior.</small>
+            </label>
+            <button class="btn btn-marinho largo"><i data-icone="mais"></i>Registrar e enviar à fila</button>
+          </form>
+
+          <div class="coluna">
+            <form id="form-busca-paciente" class="cartao">
+              <header class="cartao-topo"><h2>Localizar paciente</h2><span class="selo">Tabela Hash · O(1)</span></header>
+              <div class="busca">
+                <i data-icone="lupa"></i>
+                <input name="id" type="number" min="1" required placeholder="Digite o ID">
+                <button class="btn btn-marinho">Buscar</button>
+              </div>
+              <div id="resultado-busca"></div>
+            </form>
+            <div class="cartao cartao-legenda">
+              <h2>Escala de risco</h2>
+              <ul class="legenda-risco" id="legenda-risco"></ul>
+            </div>
+          </div>
+        </div>
+
+        <article class="cartao">
+          <header class="cartao-topo">
+            <h2>Pacientes por ordem de chegada <span class="selo">Rubro-Negra · percurso em-ordem</span></h2>
+            <div class="pilulas" id="filtro-situacao" data-valor="">
+              <button data-v="" class="ativa">Todos</button>
+              <button data-v="Aguardando">Aguardando</button>
+              <button data-v="Em atendimento">Em atendimento</button>
+              <button data-v="Concluído">Concluídos</button>
+              <button data-v="Cancelado">Cancelados</button>
+            </div>
+          </header>
+          <div class="tabela-rolagem"><table id="tab-pacientes"></table></div>
+        </article>
+      </section>
+
+      <!-- Fila -->
+      <section id="secao-fila" class="secao">
+        <div class="grade grade-fila">
+          <article class="cartao">
+            <header class="cartao-topo">
+              <h2>Ordem efetiva de chamada</h2>
+              <span class="selo">AVL · chave (risco, chegada, ID)</span>
+            </header>
+            <p class="regra"><i data-icone="info"></i>Menor nível de risco primeiro · empate: chegou antes · empate: menor ID</p>
+            <ol id="lista-fila" class="lista-fila"></ol>
+          </article>
+
+          <article class="cartao">
+            <header class="cartao-topo"><h2>Escala médica</h2><span class="selo">AVL · chave (consultas, última chamada, ID)</span></header>
+            <p class="regra"><i data-icone="info"></i>Menos consultas concluídas · empate: mais tempo sem paciente · empate: menor ID</p>
+            <ol id="lista-escala" class="lista-escala"></ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- Consultórios -->
+      <section id="secao-consultorios" class="secao">
+        <div id="consultorios" class="consultorios"></div>
+
+        <div class="grade grade-2">
+          <article class="cartao">
+            <header class="cartao-topo"><h2>Produção por médico</h2><span class="selo">Somente consultas concluídas</span></header>
+            <div id="producao"></div>
+          </article>
+          <article class="cartao">
+            <header class="cartao-topo">
+              <h2>Histórico</h2>
+              <div class="pilulas" id="filtro-atendimento" data-valor="Concluído">
+                <button data-v="">Todos</button>
+                <button data-v="Concluído" class="ativa">Concluídos</button>
+                <button data-v="Cancelado">Cancelados</button>
+                <button data-v="Desfeito">Desfeitos</button>
+              </div>
+            </header>
+            <div class="tabela-rolagem"><table id="tab-historico"></table></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Médicos -->
+      <section id="secao-medicos" class="secao">
+        <div class="grade grade-2">
+          <form id="form-medico" class="cartao" autocomplete="off">
+            <header class="cartao-topo"><h2>Cadastrar médico clínico</h2></header>
+            <div class="linha-campos">
+              <label class="campo">Nome (fictício)
+                <input name="nome" required maxlength="100" placeholder="Ex.: Dra. Laura Mendes">
+              </label>
+              <label class="campo">Registro profissional (fictício)
+                <input name="registro" required maxlength="100" placeholder="CRM-RJ 12345">
+              </label>
+            </div>
+            <button class="btn btn-marinho"><i data-icone="mais"></i>Adicionar à equipe</button>
+          </form>
+          <form id="form-busca-medico" class="cartao">
+            <header class="cartao-topo"><h2>Localizar médico</h2><span class="selo">Tabela Hash · O(1)</span></header>
+            <div class="busca">
+              <i data-icone="lupa"></i>
+              <input name="id" type="number" min="1" required placeholder="Digite o ID">
+              <button class="btn btn-marinho">Buscar</button>
+            </div>
+            <div id="resultado-busca-medico"></div>
+          </form>
+        </div>
+        <div id="cartoes-medicos" class="cartoes-medicos"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="avisos" aria-live="polite"></div>
+
+<dialog id="dialogo">
+  <form method="dialog">
+    <div class="dialogo-icone" id="dialogo-icone"></div>
+    <h3 id="dialogo-titulo">Confirmar</h3>
+    <p id="dialogo-texto"></p>
+    <div id="dialogo-extra"></div>
+    <div class="grupo-botoes">
+      <button value="nao" class="btn btn-contorno">Voltar</button>
+      <button value="sim" class="btn btn-marinho" id="dialogo-ok">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
